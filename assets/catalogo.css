@@ -1,0 +1,69 @@
+/* Catálogo: uma parte do site que fica fechada e só abre pelos botões (menu e Hall).
+   Com JS vira um painel de tela cheia por cima da página; sem JS aparece como uma seção comum no fim. */
+.catalogo{padding-bottom:clamp(40px,5vw,72px)}
+.js .catalogo{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;padding:0;background:var(--paper)}
+.js .catalogo.is-open{display:flex;animation:cat-entra var(--dur-3) var(--ease-soft)}
+@keyframes cat-entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+html.catalogo-aberto,html.catalogo-aberto body{overflow:hidden}
+
+.catalogo__barra{flex:none;background:var(--g);color:var(--ink);border-bottom:1px solid var(--g-2)}
+.no-js .catalogo__barra{display:none}
+.catalogo__barra :focus-visible{outline-color:var(--paper)}
+.catalogo__barra-in{display:flex;align-items:center;gap:10px 20px;min-height:var(--head);padding-block:8px}
+.catalogo__titulo{margin-right:auto;font:800 1rem/1 var(--f-display);white-space:nowrap}
+.catalogo__titulo b{margin-left:8px;font:500 .75rem/1 var(--f-mono);color:var(--mute)}
+.catalogo .atalhos{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.catalogo .atalhos::-webkit-scrollbar{display:none}
+.catalogo .atalho{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:var(--raio-pilula);background:rgba(255,255,255,.08);color:var(--ink);
+  font:700 .875rem/1 var(--f-text);cursor:pointer;transition:background-color var(--dur-2) var(--ease-soft)}
+.catalogo .atalho b{margin-left:6px;font:500 .75rem/1 var(--f-mono);color:var(--mute)}
+.catalogo__barra .btn-icone{background:rgba(255,255,255,.1);color:var(--ink)}
+@media (hover:hover){
+  .catalogo .atalho:hover,.catalogo__barra .btn-icone:hover{background:rgba(255,255,255,.18)}
+}
+@media (max-width:899px){
+  .catalogo__barra-in{flex-wrap:wrap}
+  .catalogo .atalhos{order:3;width:100%;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut)}
+}
+
+.catalogo__rolagem{position:relative}
+.js .catalogo__rolagem{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
+.catalogo .cat-topo{display:grid;gap:20px;align-items:end;padding-block:clamp(40px,6vw,88px) clamp(28px,3vw,44px)}
+@media (min-width:900px){.catalogo .cat-topo{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px}}
+.catalogo .cat-topo h2{font-size:clamp(2.25rem,6vw,5rem);line-height:.98;letter-spacing:-.03em;outline:0}
+.catalogo .cat-topo h2 span{display:block}
+.catalogo .cat-topo__txt{display:grid;gap:12px;max-width:44ch;font-size:clamp(1.0625rem,1.4vw,1.25rem);color:var(--p-mute)}
+
+.catalogo .familia{padding-block:clamp(36px,4vw,64px);border-top:1px solid var(--p-rule)}
+.catalogo .familia__topo{display:grid;gap:10px;margin-bottom:clamp(24px,3vw,40px)}
+@media (min-width:900px){.catalogo .familia__topo{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end;gap:64px}}
+.catalogo .familia h3{font-size:clamp(1.75rem,3.4vw,2.75rem)}
+.catalogo .familia__topo p{max-width:52ch;color:var(--p-mute)}
+
+.catalogo .grade{display:grid;gap:clamp(16px,2vw,24px);grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.catalogo .modelo{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--raio-bolha);background:#FFFFFF;border:1px solid rgba(24,24,24,.06)}
+.catalogo .modelo__img{position:relative;display:grid;place-items:center;aspect-ratio:4/3;margin:0;background:#E9E9E3;overflow:hidden}
+/* a foto fica presa dentro da caixa 4:3, então todos os cards têm a mesma altura de imagem */
+.catalogo .modelo__img img{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);object-fit:contain}
+.catalogo .modelo__img--nome span{font:900 clamp(2.5rem,5vw,3.5rem)/1 var(--f-display);letter-spacing:-.03em;color:rgba(24,24,24,.14);text-transform:uppercase;text-align:center}
+.catalogo .modelo__corpo{display:flex;flex:1;flex-direction:column;gap:14px;padding:20px 20px 22px}
+.catalogo .modelo__topo{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.catalogo .modelo h4{margin:0;font:800 1.25rem/1.1 var(--f-display)}
+.catalogo .modelo__marca{font-size:.9375rem;color:var(--p-mute)}
+.catalogo .modelo__nota{font-size:.9375rem}
+.catalogo .ficha{display:grid;margin:0}
+.catalogo .ficha div{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);gap:12px;padding:7px 0;border-top:1px solid #ECECE6}
+.catalogo .ficha dt{font:500 11px/1.6 var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--p-mute)}
+.catalogo .ficha dd{margin:0;font-size:.9375rem;font-weight:700}
+.catalogo .modelo__acoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:auto;padding-top:6px}
+
+.catalogo .cat-fim{display:grid;gap:20px;align-items:end;padding-block:clamp(48px,6vw,88px);border-top:1px solid var(--p-rule)}
+@media (min-width:900px){.catalogo .cat-fim{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px}}
+.catalogo .cat-fim h3{font-size:clamp(1.75rem,3.4vw,2.75rem)}
+.catalogo .cat-fim p{max-width:46ch;margin-bottom:20px;color:var(--p-mute)}
+
+/* botão com cara de link (abre o catálogo, leva à vitrine) */
+button.link{padding:0;border:0;background:none;font:inherit;font-weight:700;cursor:pointer}
+
+@media (prefers-reduced-motion:reduce){.js .catalogo.is-open{animation:none}}

@@ -41,10 +41,10 @@
   "priceRange": "$$",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Rod. Dr. Antônio Luiz M. Gonzaga, 861",
+    "streetAddress": "Rod. Dr. Antônio Luiz Moura Gonzaga, 3043",
     "addressLocality": "Florianópolis",
     "addressRegion": "SC",
-    "postalCode": "88048-382",
+    "postalCode": "88048-301",
     "addressCountry": "BR"
   },
   "areaServed": "Florianópolis",
@@ -58,150 +58,9 @@
 </script>
 <!-- Pendente: incluir "geo" (latitude e longitude da loja) no schema acima quando o cliente confirmar. -->
 
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/catalogo.css">
 <style>
-:root{
-  --g:#181818; --g-2:#2A2A2A; --mute:#8A8A85;
-  --ink:#FFFFFF; --paper:#F2F2EE; --volt:#22FF5F;
-  --p-ink:#181818; --p-mute:#55554F; --p-rule:#C9C9C2;
-  --accent:var(--volt); --accent-ink:var(--g); --bg:var(--g);
-
-  --f-display:'Unbounded','Arial Black',sans-serif;
-  --f-mono:'IBM Plex Mono',ui-monospace,monospace;
-  --f-text:'Manrope',system-ui,sans-serif;
-
-  --wrap:1320px; --gut:clamp(16px,4vw,40px); --sec:clamp(80px,10vw,144px);
-  --head:64px;
-  --u:min(calc(100vh / 800), calc(100vw / 716));
-
-  /* forma e movimento dos componentes: pílulas e bolhas que conversam com a Unbounded, tudo devagar */
-  --raio-pilula:999px; --raio-bolha:22px; --raio-icone:50%;
-  --ease-soft:cubic-bezier(.22,1,.36,1); --ease-calma:cubic-bezier(.4,0,.2,1);
-  --dur-1:220ms; --dur-2:420ms; --dur-3:700ms;
-  --brilho-volt:0 10px 30px -8px rgba(34,255,95,.35);
-}
-@media (max-width:609px), (orientation:portrait){ :root{ --u:min(calc(100vw / 390), 1.6px); } }
-
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--g);color:var(--paper);font:400 1.0625rem/1.65 var(--f-text);overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-img,video{display:block;max-width:100%}
-img{height:auto}
-a{color:inherit}
-button{font:inherit;color:inherit}
-h1,h2,h3{margin:0;font-family:var(--f-display);letter-spacing:-.01em;line-height:1.04}
-p,ul,ol,figure,blockquote{margin:0}
-ul,ol{padding:0;list-style:none}
-:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
-.on-paper :focus-visible{outline-color:var(--p-ink)}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.skip-link{background:var(--volt);color:var(--g);font-weight:700;border-radius:var(--raio-pilula);padding:12px 20px}
-.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
-.w9{font-weight:900}.w3{font-weight:300}
-section[id],[id="oficina"]{scroll-margin-top:calc(var(--head) + 12px)}
-
-/* ============ COMPONENTES: pílula, bolha e movimento calmo ============
-   .btn (principal) · .btn--sec (contorno) · .link (sublinhado que respira) · .btn-icone · .segmentado · .whats-flutuante
-   Só sobem, clareiam e deslizam devagar; nada pula. Hover só onde existe hover de verdade. */
-.btn,.btn--sec{position:relative;display:inline-flex;align-items:center;gap:14px;min-height:52px;border-radius:var(--raio-pilula);
-  font:700 15px/1.2 var(--f-display);letter-spacing:.01em;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.btn{padding:6px 8px 6px 24px;border:0;background:var(--volt);color:var(--g);
-  transition:transform var(--dur-2) var(--ease-soft),box-shadow var(--dur-2) var(--ease-soft),background-color var(--dur-2) var(--ease-soft)}
-.btn__ico{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:var(--raio-icone);background:var(--g);color:var(--volt);overflow:hidden}
-.btn__ico svg,.link svg,.btn-icone svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;
-  transition:transform var(--dur-2) var(--ease-soft)}
-.btn__ico svg{width:18px;height:18px}
-.btn--compacto{min-height:44px;gap:10px;padding:4px 6px 4px 18px;font-size:13px}
-.btn--compacto .btn__ico{width:28px;height:28px}
-.btn--compacto .btn__ico svg{width:15px;height:15px}
-.btn:active{transform:scale(.97);transition-duration:160ms}
-
-.btn--sec{padding:6px 24px;color:inherit;background:transparent;border:1.5px solid rgba(255,255,255,.6);isolation:isolate;overflow:hidden;
-  transition:border-color var(--dur-2) var(--ease-soft),transform var(--dur-2) var(--ease-soft)}
-.btn--sec::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(255,255,255,.1);
-  transform:scaleX(0);transform-origin:left;transition:transform var(--dur-2) var(--ease-soft)}
-.on-paper .btn--sec{border-color:rgba(24,24,24,.3)}
-.on-paper .btn--sec::before{background:rgba(24,24,24,.06)}
-.btn--sec:active{transform:scale(.97);transition-duration:160ms}
-
-.link{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;color:inherit;text-decoration:none}
-.link::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1.5px;border-radius:2px;background:currentColor;transform-origin:right}
-.link:has(svg)::after{right:22px}
-.link svg{width:16px;height:16px;flex:none}
-@keyframes respira{
-  0%{transform:scaleX(1);transform-origin:right}
-  50%{transform:scaleX(0);transform-origin:right}
-  50.1%{transform:scaleX(0);transform-origin:left}
-  100%{transform:scaleX(1);transform-origin:left}
-}
-.link:focus-visible::after{animation:respira 520ms var(--ease-calma)}
-
-.btn-icone{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 16px;border:0;
-  border-radius:var(--raio-pilula);background:rgba(255,255,255,.08);color:inherit;font:700 .875rem/1 var(--f-text);cursor:pointer;
-  transition:background-color var(--dur-2) var(--ease-soft),color var(--dur-1) var(--ease-calma)}
-.btn-icone svg{width:18px;height:18px;flex:none}
-.on-paper .btn-icone{background:rgba(24,24,24,.06)}
-
-.segmentado{position:relative;display:inline-flex;padding:4px;border-radius:var(--raio-pilula);background:rgba(24,24,24,.06);isolation:isolate}
-.segmentado button{position:relative;z-index:1;min-height:44px;padding:0 18px;border:0;border-radius:var(--raio-pilula);background:none;cursor:pointer;
-  font:700 .875rem/1 var(--f-text);color:var(--p-ink);transition:color var(--dur-1) var(--ease-calma),background-color var(--dur-2) var(--ease-soft)}
-.segmentado button[aria-pressed="true"]{color:var(--paper)}
-.segmentado__ind{position:absolute;z-index:0;left:0;top:4px;bottom:4px;width:0;border-radius:var(--raio-pilula);background:var(--p-ink);opacity:0;
-  transition:transform 480ms var(--ease-soft),width 480ms var(--ease-soft),opacity var(--dur-1) var(--ease-calma)}
-.segmentado.tem-ativo .segmentado__ind{opacity:1}
-
-@media (hover:hover){
-  .btn:hover{background:color-mix(in srgb,var(--volt) 88%,#fff);transform:translateY(-2px);box-shadow:var(--brilho-volt)}
-  .btn:hover .btn__ico svg{transform:translateX(3px)}
-  .btn:active{transform:scale(.97)}
-  .btn--sec:hover{border-color:#fff}
-  .on-paper .btn--sec:hover{border-color:var(--p-ink)}
-  .btn--sec:hover::before{transform:scaleX(1)}
-  .link:hover::after{animation:respira 520ms var(--ease-calma)}
-  .link:hover svg{transform:translateX(3px)}
-  .btn-icone:hover{background:rgba(255,255,255,.16)}
-  .on-paper .btn-icone:hover{background:rgba(24,24,24,.12)}
-  .btn-icone:hover svg{transform:rotate(8deg)}
-  .segmentado button:not([aria-pressed="true"]):hover{background:rgba(24,24,24,.06)}
-}
-@media (max-width:609px){
-  .btn,.btn--sec{min-height:48px}
-  .btn{padding-left:20px}
-  .btn--compacto{min-height:44px;padding-left:14px}
-}
-
-/* ============ HEADER ============ */
-.topo{position:fixed;inset:0 0 auto 0;z-index:60;height:var(--head);border-bottom:1px solid transparent;transition:background-color 240ms ease,border-color 240ms ease}
-.topo.is-solid{background:var(--g);border-color:var(--g-2)}
-.topo__in{height:100%;display:flex;align-items:center;gap:16px}
-.marca{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:48px;margin-right:auto;color:var(--ink)}
-.marca img{width:44px;height:44px}
-.marca span{font:800 .9375rem/1 var(--f-display)}
-.nav{display:flex;gap:4px}
-.nav .link{margin:0 6px;padding:0 6px;font:500 .9375rem/1 var(--f-text);color:var(--ink);text-shadow:0 1px 8px rgba(0,0,0,.35)}
-/* na navegação o sublinhado fica guardado e entra devagar da esquerda */
-.nav .link::after{left:6px;right:6px;transform:scaleX(0);transform-origin:left;transition:transform 520ms var(--ease-calma)}
-.nav .link:hover::after,.nav .link:focus-visible::after{transform:scaleX(1);animation:none}
-.menu-btn{display:none}
-.topo .btn-icone{background:rgba(24,24,24,.5);color:var(--ink)}
-@media (hover:hover){.topo .btn-icone:hover{background:rgba(24,24,24,.7)}}
-.menu-btn .l1,.menu-btn .l2{transform-box:fill-box;transform-origin:center;transition:transform var(--dur-2) var(--ease-soft)}
-.menu-btn[aria-expanded="true"] .l1{transform:translateY(3px) rotate(45deg)}
-.menu-btn[aria-expanded="true"] .l2{transform:translateY(-3px) rotate(-45deg)}
-.t-curto{display:none}
-@media (max-width:899px){
-  .marca span{display:none}
-  .topo__in{gap:10px}
-  .menu-btn{padding:0 14px}
-  .t-longo{display:none}.t-curto{display:inline}
-  .js .menu-btn{display:inline-flex;align-items:center;justify-content:center}
-  .js .nav{position:absolute;top:var(--head);left:0;right:0;flex-direction:column;background:var(--g);border-bottom:1px solid var(--g-2);padding:8px var(--gut) 16px;display:none}
-  .js .nav.is-open{display:flex}
-  .js .nav .link{min-height:52px;margin:0;font-size:1.0625rem;text-shadow:none;align-self:flex-start}
-  .no-js .nav{display:none}
-}
-
 /* ============ HERO: vídeo de drone controlado pelo scroll ============ */
 .hero{position:relative;background:var(--g);color:var(--ink);overflow-x:clip}
 .track{position:relative}
@@ -285,8 +144,9 @@ html:not(.hero-live) .dif{margin-top:14vh}
 @media (min-width:900px){.hall__head{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:64px}}
 .hall__head h2{font-size:clamp(2rem,5.6vw,5rem);color:var(--p-ink)}
 .hall__head p{max-width:42ch;font-size:clamp(1.0625rem,1.4vw,1.25rem);color:var(--p-mute)}
-.hall__semjs{margin-top:32px;color:var(--p-mute)}
-.js .hall__semjs{display:none}
+.hall__catalogo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:clamp(36px,4vw,56px);
+  padding-top:24px;border-top:1px solid var(--p-rule)}
+.hall__catalogo p{max-width:44ch;color:var(--p-mute)}
 
 /* a fileira: as bikes em pé sobre o mesmo chão */
 .fila{--gap:clamp(12px,2vw,32px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap);align-items:start}
@@ -485,38 +345,6 @@ html:not(.hero-live) .dif{margin-top:14vh}
 .vis__acts{display:flex;flex-wrap:wrap;gap:14px}
 @media (min-width:900px){.vis__grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:stretch}.mapa{min-height:600px}}
 
-/* ============ RODAPÉ ============ */
-.rodape{padding-block:72px 120px;border-top:1px solid var(--g-2)}
-.rod__grid{display:grid;gap:36px}
-.rod__marca img{width:96px;height:96px}
-.rodape h2{font:700 .9375rem var(--f-text);color:var(--mute);margin-bottom:10px}
-.rodape address{font-style:normal}
-.rod__aut{margin-top:20px;color:var(--mute)}
-.rod__aut b{display:block;color:var(--ink);font:800 1rem var(--f-display)}
-.rod__fim{margin-top:56px;padding-top:24px;border-top:1px solid var(--g-2);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--mute)}
-.rod__fim .linha{font:300 clamp(1rem,1.8vw,1.375rem)/1.3 var(--f-display);color:var(--ink)}
-@media (min-width:900px){.rod__grid{grid-template-columns:1.2fr 1fr 1fr 1fr;gap:48px}}
-
-/* WhatsApp flutuante na paleta */
-/* círculo verde que respira devagar até a primeira interação; o rótulo desliza no hover */
-.whats-flutuante{position:fixed;z-index:90;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
-  display:grid;place-items:center;width:60px;height:60px;border-radius:var(--raio-icone);background:var(--volt);color:var(--g);text-decoration:none;
-  box-shadow:0 14px 30px -14px rgba(0,0,0,.55);
-  transition:transform var(--dur-2) var(--ease-soft),opacity var(--dur-3) var(--ease-soft),box-shadow var(--dur-2) var(--ease-soft)}
-.whats-flutuante svg{width:28px;height:28px;fill:currentColor}
-.whats-flutuante::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:halo 4s var(--ease-calma) infinite}
-.whats-flutuante.parado::after{animation:none}
-@keyframes halo{0%{box-shadow:0 0 0 0 rgba(34,255,95,.28)}60%,100%{box-shadow:0 0 0 10px rgba(34,255,95,0)}}
-.whats-flutuante__rotulo{position:absolute;right:calc(100% + 12px);top:50%;margin-top:-18px;height:36px;display:flex;align-items:center;padding:0 16px;
-  border-radius:var(--raio-pilula);background:var(--g);color:var(--paper);font:700 .875rem/1 var(--f-text);white-space:nowrap;pointer-events:none;
-  opacity:0;transform:translateX(8px);transition:opacity var(--dur-2) var(--ease-soft),transform var(--dur-2) var(--ease-soft)}
-.js .whats-flutuante:not(.is-visible){opacity:0;transform:translateY(16px);pointer-events:none}
-@media (hover:hover){
-  .whats-flutuante.is-visible:hover,.no-js .whats-flutuante:hover{transform:translateY(-2px);box-shadow:0 18px 34px -14px rgba(0,0,0,.6)}
-  .whats-flutuante:hover .whats-flutuante__rotulo{opacity:1;transform:none}
-}
-.whats-flutuante:focus-visible .whats-flutuante__rotulo{opacity:1;transform:none}
-
 @media (prefers-reduced-motion:reduce){
   /* movimento reduzido: tudo aparece direto e o hover só troca de cor */
   .btn:hover,.btn:active,.btn--sec:active,.moto:hover,.whats-flutuante:hover{transform:none!important;box-shadow:none}
@@ -548,6 +376,7 @@ html:not(.hero-live) .dif{margin-top:14vh}
       <a class="link" href="#oficina">Oficina</a>
       <a class="link" href="#avaliacoes">Avaliações</a>
       <a class="link" href="#visite">Visite</a>
+      <button class="link" type="button" data-abre-catalogo aria-controls="catalogo" aria-expanded="false">Catálogo</button>
     </nav>
     <button class="btn-icone menu-btn" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M5 9h14"/><path class="l2" d="M5 15h14"/></svg>Menu</button>
     <a class="btn btn--compacto" href="https://wa.me/5548999918272?text=Ol%C3%A1%2C%20Renato%20e%20Fabi!%20Vi%20o%20site%20da%20Esta%C3%A7%C3%A3o%20da%20Bike%20e%20quero%20um%20or%C3%A7amento%20de%20bike%20el%C3%A9trica." target="_blank" rel="noopener"><span class="btn__txt"><span class="t-longo">Orçamento no WhatsApp</span><span class="t-curto">Orçamento</span></span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
@@ -656,29 +485,32 @@ html:not(.hero-live) .dif{margin-top:14vh}
       <a class="btn" data-quero href="https://wa.me/5548999918272" target="_blank" rel="noopener"><span class="btn__txt">Quero essa</span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
     </div>
     <ul class="fila" data-fila>
-      <li><button class="moto" type="button" data-slug="inow-verde" aria-label="Ver a Inow verde em 3D">
-        <span class="moto__img"><img src="assets/bikes/inow-verde.webp" width="1600" height="1196" loading="lazy" decoding="async" alt="Bicicleta elétrica Inow verde-menta com banco preto, farol redondo e pneus fat Kenda"></span>
-        <span class="moto__nome">Inow verde</span><span class="moto__marca">Inow</span><span class="moto__acao" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Girar em 3D</span>
+      <li><button class="moto" type="button" data-slug="v8-ultra" aria-label="Ver a Ouxi V8 Ultra em 3D">
+        <span class="moto__img"><img src="assets/bikes/v8-ultra.webp" width="1600" height="1171" loading="lazy" decoding="async" alt="Bicicleta elétrica Ouxi V8 Ultra preta com banco de couro marrom em duas partes e pneus fat Kenda"></span>
+        <span class="moto__nome">Ouxi V8 Ultra</span><span class="moto__marca">Ouxi</span><span class="moto__acao" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Girar em 3D</span>
       </button></li>
-      <li><button class="moto" type="button" data-slug="retro-preta" aria-label="Ver a Retrô preta em 3D">
-        <span class="moto__img"><img src="assets/bikes/retro-preta.webp" width="1600" height="1096" loading="lazy" decoding="async" alt="Bicicleta elétrica retrô preta fosca com banco longo em gomos, garupa e pneus fat Kenda"></span>
-        <span class="moto__nome">Retrô preta</span><span class="moto__marca"></span><span class="moto__acao" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Girar em 3D</span>
-      </button></li>
-      <li><button class="moto" type="button" data-slug="ouxi-v8-pro" aria-label="Ver a Ouxi V8 Pro em 3D">
-        <span class="moto__img"><img src="assets/bikes/ouxi-v8-pro.webp" width="1600" height="1171" loading="lazy" decoding="async" alt="Bicicleta elétrica Ouxi V8 Pro preta com banco longo de couro marrom e pneus fat"></span>
+      <li><button class="moto" type="button" data-slug="v8-pro" aria-label="Ver a Ouxi V8 Pro em 3D">
+        <span class="moto__img"><img src="assets/bikes/v8-pro.webp" width="1580" height="1087" loading="lazy" decoding="async" alt="Bicicleta elétrica Ouxi V8 Pro preta com banco preto inteiriço e pneus fat"></span>
         <span class="moto__nome">Ouxi V8 Pro</span><span class="moto__marca">Ouxi</span><span class="moto__acao" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Girar em 3D</span>
       </button></li>
-      <li><button class="moto" type="button" data-slug="ouxi-gt2000" aria-label="Ver a Ouxi GT2000 em 3D">
-        <span class="moto__img"><img src="assets/bikes/ouxi-gt2000.webp" width="1600" height="1009" loading="lazy" decoding="async" alt="Bicicleta elétrica Ouxi GT2000 preta no estilo moto de trilha, com pneus de cravo"></span>
-        <span class="moto__nome">Ouxi GT2000</span><span class="moto__marca">Ouxi</span><span class="moto__acao" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Girar em 3D</span>
+      <li><button class="moto" type="button" data-slug="v8-pro-aro24" aria-label="Ver a Ouxi V8 Pro aro 24 em 3D">
+        <span class="moto__img"><img src="assets/bikes/v8-pro-aro24.webp" width="1579" height="1129" loading="lazy" decoding="async" alt="Bicicleta elétrica Ouxi V8 Pro preta com rodas aro 24 e pneus fat"></span>
+        <span class="moto__nome">Ouxi V8 Pro aro 24</span><span class="moto__marca">Ouxi</span><span class="moto__acao" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Girar em 3D</span>
       </button></li>
-      <li><button class="moto" type="button" data-slug="ouxi-branca" aria-label="Ver a Ouxi quadro baixo em 3D">
-        <span class="moto__img"><img src="assets/bikes/ouxi-branca.webp" width="1600" height="1220" loading="lazy" decoding="async" alt="Bicicleta elétrica Ouxi branca de quadro baixo, com pneus fat cor caramelo"></span>
-        <span class="moto__nome">Ouxi quadro baixo</span><span class="moto__marca">Ouxi</span><span class="moto__acao" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Girar em 3D</span>
+      <li><button class="moto" type="button" data-slug="q8" aria-label="Ver a Ouxi Q8 em 3D">
+        <span class="moto__img"><img src="assets/bikes/q8.webp" width="1600" height="1220" loading="lazy" decoding="async" alt="Bicicleta elétrica Ouxi Q8 de quadro baixo, branca, com pneus fat cor caramelo"></span>
+        <span class="moto__nome">Ouxi Q8</span><span class="moto__marca">Ouxi</span><span class="moto__acao" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Girar em 3D</span>
+      </button></li>
+      <li><button class="moto" type="button" data-slug="r8" aria-label="Ver a R8 em 3D">
+        <span class="moto__img"><img src="assets/bikes/r8.webp" width="1583" height="996" loading="lazy" decoding="async" alt="Bicicleta elétrica R8 preta no estilo moto de trilha, com detalhes laranja e pneus de cravo"></span>
+        <span class="moto__nome">R8</span><span class="moto__marca">isinwheel</span><span class="moto__acao" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Girar em 3D</span>
       </button></li>
     </ul>
   </div>
-  <p class="wrap hall__semjs">A ficha de cada modelo a gente te passa na hora pelo <a href="https://wa.me/5548999918272?text=Ol%C3%A1!%20Quero%20saber%20pre%C3%A7o%20e%20ficha%20das%20bikes%20el%C3%A9tricas%20da%20loja." target="_blank" rel="noopener">WhatsApp</a>.</p>
+  <div class="wrap hall__catalogo">
+    <p>Essas são as cinco da vitrine. A loja tem 16 modelos, com a ficha de cada um.</p>
+    <button class="btn--sec" type="button" data-abre-catalogo aria-controls="catalogo" aria-expanded="false">Ver o catálogo completo</button>
+  </div>
 </section>
 
 <!-- ECONOMIA -->
@@ -771,12 +603,12 @@ html:not(.hero-live) .dif{margin-top:14vh}
     <p data-reveal-self>A bike certa a gente descobre pedalando. Passa na loja, sobe numa Ouxi ou numa Inow e sente a diferença na rua.</p>
     </div>
     <div class="vis__grid">
-      <div class="mapa" data-map="https://www.google.com/maps?q=Rod.+Dr+Antonio+Luiz+M+Gonzaga,+861+-+Rio+Tavares,+Florian%C3%B3polis+-+SC&output=embed">
-        <p class="mapa__ph">Rod. Dr. Antônio Luiz M. Gonzaga, 861<br>Rio Tavares, Florianópolis/SC</p>
-        <noscript><iframe src="https://www.google.com/maps?q=Rod.+Dr+Antonio+Luiz+M+Gonzaga,+861+-+Rio+Tavares,+Florian%C3%B3polis+-+SC&output=embed" title="Mapa da Estação da Bike no Rio Tavares" loading="lazy" width="800" height="600"></iframe></noscript>
+      <div class="mapa" data-map="https://www.google.com/maps?q=Rod.+Dr.+Antonio+Luiz+Moura+Gonzaga,+3043+-+Rio+Tavares,+Florian%C3%B3polis+-+SC,+88048-301&output=embed">
+        <p class="mapa__ph">Rod. Dr. Antônio Luiz Moura Gonzaga, 3043<br>Rio Tavares, Florianópolis/SC</p>
+        <noscript><iframe src="https://www.google.com/maps?q=Rod.+Dr.+Antonio+Luiz+Moura+Gonzaga,+3043+-+Rio+Tavares,+Florian%C3%B3polis+-+SC,+88048-301&output=embed" title="Mapa da Estação da Bike no Rio Tavares" loading="lazy" width="800" height="600"></iframe></noscript>
       </div>
       <div class="vis__info" data-reveal>
-        <address>Rod. Dr. Antônio Luiz M. Gonzaga, 861<br>Rio Tavares, Florianópolis/SC<br>CEP 88048-382</address>
+        <address>Rod. Dr. Antônio Luiz Moura Gonzaga, 3043<br>Rio Tavares, Florianópolis/SC<br>CEP 88048-301</address>
         <p class="status" data-status hidden></p>
         <table class="horario">
           <caption class="sr-only">Horário de funcionamento</caption>
@@ -788,12 +620,466 @@ html:not(.hero-live) .dif{margin-top:14vh}
         </table>
         <div class="vis__acts">
           <a class="btn" href="https://wa.me/5548999918272?text=Ol%C3%A1!%20Estou%20indo%20%C3%A0%20loja%20hoje%2C%20voc%C3%AAs%20est%C3%A3o%20a%C3%AD%3F" target="_blank" rel="noopener"><span class="btn__txt">Avisar que estou indo</span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
-          <a class="btn--sec" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rod.%20Dr%20Antonio%20Luiz%20M%20Gonzaga%2C%20861%20-%20Rio%20Tavares%2C%20Florian%C3%B3polis%20-%20SC" target="_blank" rel="noopener">Traçar rota</a>
+          <a class="btn--sec" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rod.%20Dr.%20Antonio%20Luiz%20Moura%20Gonzaga%2C%203043%20-%20Rio%20Tavares%2C%20Florian%C3%B3polis%20-%20SC%2C%2088048-301" target="_blank" rel="noopener">Traçar rota</a>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<!-- CATALOGO:inicio (gerado; fechado por padrão, abre só pelos botões data-abre-catalogo) -->
+<section class="catalogo on-paper" id="catalogo" aria-labelledby="h-cat" data-catalogo>
+  <div class="catalogo__barra">
+    <div class="wrap catalogo__barra-in">
+      <p class="catalogo__titulo">Catálogo <b>16 modelos</b></p>
+      <nav class="atalhos" aria-label="Famílias de bikes">
+        <button class="atalho" type="button" data-ir="cat-linha-v8">Linha V8 <b>7</b></button>
+        <button class="atalho" type="button" data-ir="cat-urbanas">Urbanas e dobráveis <b>4</b></button>
+        <button class="atalho" type="button" data-ir="cat-trilha">Trilha <b>3</b></button>
+        <button class="atalho" type="button" data-ir="cat-hunter">Hunter <b>2</b></button>
+      </nav>
+      <button class="btn-icone catalogo__fechar" type="button" data-fecha-catalogo><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Fechar</button>
+    </div>
+  </div>
+  <div class="catalogo__rolagem" data-rolagem data-lenis-prevent>
+    <div class="wrap cat-topo">
+      <h2 id="h-cat" tabindex="-1"><span class="w9">Todas as bikes</span> <span class="w3">da loja.</span></h2>
+      <div class="cat-topo__txt">
+        <p>16 modelos, com a ficha técnica de cada um. Preço e condições a gente te passa na hora pelo WhatsApp.</p>
+        <p>Peças de reposição a pronta entrega e assistência técnica na própria loja, no Rio Tavares.</p>
+      </div>
+    </div>
+    <div class="familia" id="cat-linha-v8">
+      <div class="wrap">
+        <div class="familia__topo">
+          <h3>Linha V8</h3>
+          <p>O visual retrô de moto com pneu fat. Da V8 de entrada até a Ultra, lançamento 2026.</p>
+        </div>
+        <div class="grade">
+        <article class="modelo">
+          <figure class="modelo__img"><img src="assets/bikes/v8-ultra.webp" width="1600" height="1171" loading="lazy" decoding="async" alt="Bicicleta elétrica Ouxi V8 Ultra preta com banco de couro marrom em duas partes"></figure>
+          <div class="modelo__corpo">
+            <div class="modelo__topo">
+              <h4>Ouxi V8 Ultra</h4>
+              <p class="modelo__marca">Ouxi</p>
+            </div>
+            <p class="modelo__nota">Lançamento 2026, com 1 ano de garantia.</p>
+            <dl class="ficha">
+              <div><dt>Potência</dt><dd>1000 W</dd></div>
+              <div><dt>Velocidade</dt><dd>32 km/h</dd></div>
+              <div><dt>Autonomia</dt><dd>até 60 km</dd></div>
+              <div><dt>Bateria</dt><dd>Lítio 48 V 15,6 Ah</dd></div>
+              <div><dt>Freios</dt><dd>Duplo hidráulico</dd></div>
+              <div><dt>Suspensão</dt><dd>Hidráulica</dd></div>
+              <div><dt>Pneus</dt><dd>20 × 4 pol</dd></div>
+              <div><dt>Câmbio</dt><dd>Shimano 7 marchas</dd></div>
+              <div><dt>Recarga</dt><dd>5 a 8 horas</dd></div>
+              <div><dt>Segurança</dt><dd>Alarme + chave NFC</dd></div>
+              <div><dt>Display</dt><dd>Colorido Action</dd></div>
+              <div><dt>Som</dt><dd>Bluetooth + caixa de som</dd></div>
+            </dl>
+            <div class="modelo__acoes">
+              <a class="btn" href="https://wa.me/5548999918272?text=Ol%C3%A1!%20Vi%20a%20Ouxi%20V8%20Ultra%20no%20cat%C3%A1logo%20do%20site%20da%20Esta%C3%A7%C3%A3o%20da%20Bike%20e%20quero%20saber%20pre%C3%A7o%20e%20condi%C3%A7%C3%B5es." target="_blank" rel="noopener"><span class="btn__txt">Quero essa</span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
+              <button class="link" type="button" data-ver-na-vitrine="v8-ultra">Girar em 3D<svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+            </div>
+          </div>
+        </article>
+        <article class="modelo">
+          <figure class="modelo__img"><img src="assets/catalogo/v8-ultra-s.webp" width="551" height="459" loading="lazy" decoding="async" alt="Bicicleta elétrica Ouxi V8 Ultra S preta com banco preto em duas partes"></figure>
+          <div class="modelo__corpo">
+            <div class="modelo__topo">
+              <h4>Ouxi V8 Ultra S</h4>
+              <p class="modelo__marca">Ouxi</p>
+            </div>
+            <p class="modelo__nota">A V8 Ultra com bateria maior.</p>
+            <dl class="ficha">
+              <div><dt>Potência</dt><dd>1000 W</dd></div>
+              <div><dt>Velocidade</dt><dd>32 km/h</dd></div>
+              <div><dt>Autonomia</dt><dd>até 120 km</dd></div>
+              <div><dt>Freios</dt><dd>Duplo hidráulico</dd></div>
+              <div><dt>Suspensão</dt><dd>Hidráulica</dd></div>
+              <div><dt>Pneus</dt><dd>20 × 4 pol</dd></div>
+              <div><dt>Câmbio</dt><dd>Shimano 7 marchas</dd></div>
+              <div><dt>Recarga</dt><dd>5 a 8 horas</dd></div>
+              <div><dt>Segurança</dt><dd>Alarme + chave NFC</dd></div>
+              <div><dt>Display</dt><dd>Colorido Action</dd></div>
+              <div><dt>Som</dt><dd>Bluetooth + caixa de som</dd></div>
+            </dl>
+            <div class="modelo__acoes">
+              <a class="btn" href="https://wa.me/5548999918272?text=Ol%C3%A1!%20Vi%20a%20Ouxi%20V8%20Ultra%20S%20no%20cat%C3%A1logo%20do%20site%20da%20Esta%C3%A7%C3%A3o%20da%20Bike%20e%20quero%20saber%20pre%C3%A7o%20e%20condi%C3%A7%C3%B5es." target="_blank" rel="noopener"><span class="btn__txt">Quero essa</span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
+              
+            </div>
+          </div>
+        </article>
+        <article class="modelo">
+          <figure class="modelo__img"><img src="assets/catalogo/v8.webp" width="401" height="357" loading="lazy" decoding="async" alt="Bicicleta elétrica Ouxi V8 preta com banco preto e bagageiro"></figure>
+          <div class="modelo__corpo">
+            <div class="modelo__topo">
+              <h4>Ouxi V8</h4>
+              <p class="modelo__marca">Ouxi</p>
+            </div>
+            
+            <dl class="ficha">
+              <div><dt>Potência</dt><dd>1000 W</dd></div>
+              <div><dt>Velocidade</dt><dd>32 km/h</dd></div>
+              <div><dt>Autonomia</dt><dd>até 60 km</dd></div>
+              <div><dt>Câmbio</dt><dd>Shimano 7 marchas</dd></div>
+              <div><dt>Freios</dt><dd>Hidráulico Zoom</dd></div>
+              <div><dt>Pneus</dt><dd>Fat 20 × 4 pol Kenda</dd></div>
+              <div><dt>Suspensão</dt><dd>Dianteira</dd></div>
+              <div><dt>Suporta</dt><dd>200 kg</dd></div>
+              <div><dt>Display</dt><dd>LCD colorido</dd></div>
+              <div><dt>Segurança</dt><dd>Alarme embutido</dd></div>
+              <div><dt>Farol</dt><dd>LED</dd></div>
+            </dl>
+            <div class="modelo__acoes">
+              <a class="btn" href="https://wa.me/5548999918272?text=Ol%C3%A1!%20Vi%20a%20Ouxi%20V8%20no%20cat%C3%A1logo%20do%20site%20da%20Esta%C3%A7%C3%A3o%20da%20Bike%20e%20quero%20saber%20pre%C3%A7o%20e%20condi%C3%A7%C3%B5es." target="_blank" rel="noopener"><span class="btn__txt">Quero essa</span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
+              
+            </div>
+          </div>
+        </article>
+        <article class="modelo">
+          <figure class="modelo__img"><img src="assets/bikes/v8-pro.webp" width="1580" height="1087" loading="lazy" decoding="async" alt="Bicicleta elétrica Ouxi V8 Pro preta com banco preto inteiriço"></figure>
+          <div class="modelo__corpo">
+            <div class="modelo__topo">
+              <h4>Ouxi V8 Pro</h4>
+              <p class="modelo__marca">Ouxi</p>
+            </div>
+            <p class="modelo__nota">Mesmas características da V8 Ultra.</p>
+            <dl class="ficha">
+              <div><dt>Potência</dt><dd>1000 W</dd></div>
+              <div><dt>Velocidade</dt><dd>32 km/h</dd></div>
+              <div><dt>Autonomia</dt><dd>até 60 km</dd></div>
+              <div><dt>Bateria</dt><dd>Lítio 48 V 15,6 Ah</dd></div>
+              <div><dt>Freios</dt><dd>Duplo hidráulico</dd></div>
+              <div><dt>Suspensão</dt><dd>Hidráulica</dd></div>
+              <div><dt>Pneus</dt><dd>20 × 4 pol</dd></div>
+              <div><dt>Câmbio</dt><dd>Shimano 7 marchas</dd></div>
+              <div><dt>Recarga</dt><dd>5 a 8 horas</dd></div>
+              <div><dt>Segurança</dt><dd>Alarme + chave NFC</dd></div>
+              <div><dt>Display</dt><dd>Colorido Action</dd></div>
+              <div><dt>Som</dt><dd>Bluetooth + caixa de som</dd></div>
+            </dl>
+            <div class="modelo__acoes">
+              <a class="btn" href="https://wa.me/5548999918272?text=Ol%C3%A1!%20Vi%20a%20Ouxi%20V8%20Pro%20no%20cat%C3%A1logo%20do%20site%20da%20Esta%C3%A7%C3%A3o%20da%20Bike%20e%20quero%20saber%20pre%C3%A7o%20e%20condi%C3%A7%C3%B5es." target="_blank" rel="noopener"><span class="btn__txt">Quero essa</span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
+              <button class="link" type="button" data-ver-na-vitrine="v8-pro">Girar em 3D<svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+            </div>
+          </div>
+        </article>
+        <article class="modelo">
+          <figure class="modelo__img"><img src="assets/catalogo/v8-pro-s.webp" width="325" height="378" loading="lazy" decoding="async" alt="Bicicleta elétrica Ouxi V8 Pro S preta vista de frente, com farol redondo"></figure>
+          <div class="modelo__corpo">
+            <div class="modelo__topo">
+              <h4>Ouxi V8 Pro S</h4>
+              <p class="modelo__marca">Ouxi</p>
+            </div>
+            
+            <dl class="ficha">
+              <div><dt>Potência</dt><dd>1000 W</dd></div>
+              <div><dt>Velocidade</dt><dd>32 km/h</dd></div>
+              <div><dt>Autonomia</dt><dd>até 120 km</dd></div>
+              <div><dt>Câmbio</dt><dd>Shimano 7 marchas</dd></div>
+              <div><dt>Freios</dt><dd>Hidráulico Zoom</dd></div>
+              <div><dt>Pneus</dt><dd>Fat 20 × 4 pol Kenda</dd></div>
+              <div><dt>Suspensão</dt><dd>Dianteira e traseira dupla</dd></div>
+              <div><dt>Suporta</dt><dd>200 kg</dd></div>
+              <div><dt>Display</dt><dd>LCD colorido</dd></div>
+              <div><dt>Segurança</dt><dd>Alarme embutido</dd></div>
+              <div><dt>Farol</dt><dd>LED</dd></div>
+            </dl>
+            <div class="modelo__acoes">
+              <a class="btn" href="https://wa.me/5548999918272?text=Ol%C3%A1!%20Vi%20a%20Ouxi%20V8%20Pro%20S%20no%20cat%C3%A1logo%20do%20site%20da%20Esta%C3%A7%C3%A3o%20da%20Bike%20e%20quero%20saber%20pre%C3%A7o%20e%20condi%C3%A7%C3%B5es." target="_blank" rel="noopener"><span class="btn__txt">Quero essa</span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
+              
+            </div>
+          </div>
+        </article>
+        <article class="modelo">
+          <figure class="modelo__img"><img src="assets/bikes/v8-pro-aro24.webp" width="1579" height="1129" loading="lazy" decoding="async" alt="Bicicleta elétrica Ouxi V8 Pro preta com rodas aro 24"></figure>
+          <div class="modelo__corpo">
+            <div class="modelo__topo">
+              <h4>Ouxi V8 Pro aro 24</h4>
+              <p class="modelo__marca">Ouxi</p>
+            </div>
+            
+            <dl class="ficha">
+              <div><dt>Potência</dt><dd>1000 W</dd></div>
+              <div><dt>Velocidade</dt><dd>32 km/h</dd></div>
+              <div><dt>Autonomia</dt><dd>até 60 km</dd></div>
+              <div><dt>Câmbio</dt><dd>Shimano 7 marchas</dd></div>
+              <div><dt>Freios</dt><dd>Hidráulico Zoom</dd></div>
+              <div><dt>Pneus</dt><dd>Fat 24 × 4 pol Kenda</dd></div>
+              <div><dt>Suspensão</dt><dd>Dianteira e traseira dupla</dd></div>
+              <div><dt>Suporta</dt><dd>200 kg</dd></div>
+              <div><dt>Display</dt><dd>LCD colorido</dd></div>
+              <div><dt>Segurança</dt><dd>Alarme embutido</dd></div>
+              <div><dt>Farol</dt><dd>LED</dd></div>
+            </dl>
+            <div class="modelo__acoes">
+              <a class="btn" href="https://wa.me/5548999918272?text=Ol%C3%A1!%20Vi%20a%20Ouxi%20V8%20Pro%20aro%2024%20no%20cat%C3%A1logo%20do%20site%20da%20Esta%C3%A7%C3%A3o%20da%20Bike%20e%20quero%20saber%20pre%C3%A7o%20e%20condi%C3%A7%C3%B5es." target="_blank" rel="noopener"><span class="btn__txt">Quero essa</span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
+              <button class="link" type="button" data-ver-na-vitrine="v8-pro-aro24">Girar em 3D<svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+            </div>
+          </div>
+        </article>
+        <article class="modelo">
+          <figure class="modelo__img"><img src="assets/catalogo/v8-pro-s-aro24.webp" width="325" height="378" loading="lazy" decoding="async" alt="Bicicleta elétrica Ouxi V8 Pro S aro 24 preta vista de frente"></figure>
+          <div class="modelo__corpo">
+            <div class="modelo__topo">
+              <h4>Ouxi V8 Pro S aro 24</h4>
+              <p class="modelo__marca">Ouxi</p>
+            </div>
+            
+            <dl class="ficha">
+              <div><dt>Potência</dt><dd>1000 W</dd></div>
+              <div><dt>Velocidade</dt><dd>32 km/h</dd></div>
+              <div><dt>Autonomia</dt><dd>até 100 km</dd></div>
+              <div><dt>Câmbio</dt><dd>Shimano 7 marchas</dd></div>
+              <div><dt>Freios</dt><dd>Hidráulico Zoom</dd></div>
+              <div><dt>Pneus</dt><dd>Fat 24 × 4 pol Kenda</dd></div>
+              <div><dt>Suspensão</dt><dd>Dianteira e traseira dupla</dd></div>
+              <div><dt>Suporta</dt><dd>200 kg</dd></div>
+              <div><dt>Display</dt><dd>LCD colorido</dd></div>
+              <div><dt>Segurança</dt><dd>Alarme embutido</dd></div>
+              <div><dt>Farol</dt><dd>LED</dd></div>
+            </dl>
+            <div class="modelo__acoes">
+              <a class="btn" href="https://wa.me/5548999918272?text=Ol%C3%A1!%20Vi%20a%20Ouxi%20V8%20Pro%20S%20aro%2024%20no%20cat%C3%A1logo%20do%20site%20da%20Esta%C3%A7%C3%A3o%20da%20Bike%20e%20quero%20saber%20pre%C3%A7o%20e%20condi%C3%A7%C3%B5es." target="_blank" rel="noopener"><span class="btn__txt">Quero essa</span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
+              
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </div>
+    <div class="familia" id="cat-urbanas">
+      <div class="wrap">
+        <div class="familia__topo">
+          <h3>Urbanas e dobráveis</h3>
+          <p>Quadro baixo para subir sem esforço, e as que dobram para caber no carro ou no apartamento.</p>
+        </div>
+        <div class="grade">
+        <article class="modelo">
+          <figure class="modelo__img"><img src="assets/catalogo/q8.webp" width="352" height="384" loading="lazy" decoding="async" alt="Bicicleta elétrica Ouxi Q8 preta de quadro baixo com bagageiro dianteiro"></figure>
+          <div class="modelo__corpo">
+            <div class="modelo__topo">
+              <h4>Ouxi Q8</h4>
+              <p class="modelo__marca">Ouxi</p>
+            </div>
+            
+            <dl class="ficha">
+              <div><dt>Potência</dt><dd>1000 W</dd></div>
+              <div><dt>Velocidade</dt><dd>32 km/h</dd></div>
+              <div><dt>Autonomia</dt><dd>até 60 km</dd></div>
+              <div><dt>Câmbio</dt><dd>Shimano 7 marchas</dd></div>
+              <div><dt>Freios</dt><dd>Hidráulico Zoom</dd></div>
+              <div><dt>Pneus</dt><dd>Fat 20 × 4 pol Kenda</dd></div>
+              <div><dt>Suspensão</dt><dd>Dianteira e traseira dupla</dd></div>
+              <div><dt>Suporta</dt><dd>150 kg</dd></div>
+              <div><dt>Display</dt><dd>LCD colorido</dd></div>
+              <div><dt>Segurança</dt><dd>Alarme embutido</dd></div>
+              <div><dt>Farol</dt><dd>LED</dd></div>
+            </dl>
+            <div class="modelo__acoes">
+              <a class="btn" href="https://wa.me/5548999918272?text=Ol%C3%A1!%20Vi%20a%20Ouxi%20Q8%20no%20cat%C3%A1logo%20do%20site%20da%20Esta%C3%A7%C3%A3o%20da%20Bike%20e%20quero%20saber%20pre%C3%A7o%20e%20condi%C3%A7%C3%B5es." target="_blank" rel="noopener"><span class="btn__txt">Quero essa</span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
+              <button class="link" type="button" data-ver-na-vitrine="q8">Girar em 3D<svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+            </div>
+          </div>
+        </article>
+        <article class="modelo">
+          <figure class="modelo__img"><img src="assets/catalogo/q11.webp" width="549" height="435" loading="lazy" decoding="async" alt="Bicicleta elétrica Ouxi Q11 preta dobrável, de quadro baixo, com bagageiro"></figure>
+          <div class="modelo__corpo">
+            <div class="modelo__topo">
+              <h4>Ouxi Q11</h4>
+              <p class="modelo__marca">Ouxi</p>
+            </div>
+            <p class="modelo__nota">Dobrável.</p>
+            <dl class="ficha">
+              <div><dt>Potência</dt><dd>1000 W</dd></div>
+              <div><dt>Autonomia</dt><dd>até 60 km</dd></div>
+              <div><dt>Quadro</dt><dd>Dobrável</dd></div>
+            </dl>
+            <div class="modelo__acoes">
+              <a class="btn" href="https://wa.me/5548999918272?text=Ol%C3%A1!%20Vi%20a%20Ouxi%20Q11%20no%20cat%C3%A1logo%20do%20site%20da%20Esta%C3%A7%C3%A3o%20da%20Bike%20e%20quero%20saber%20pre%C3%A7o%20e%20condi%C3%A7%C3%B5es." target="_blank" rel="noopener"><span class="btn__txt">Quero essa</span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
+              
+            </div>
+          </div>
+        </article>
+        <article class="modelo">
+          <figure class="modelo__img"><img src="assets/catalogo/v9.webp" width="568" height="656" loading="lazy" decoding="async" alt="Bicicleta elétrica Ouxi V9 preta dobrável com selim e bagageiro"></figure>
+          <div class="modelo__corpo">
+            <div class="modelo__topo">
+              <h4>Ouxi V9</h4>
+              <p class="modelo__marca">Ouxi</p>
+            </div>
+            <p class="modelo__nota">Dobrável.</p>
+            <dl class="ficha">
+              <div><dt>Potência</dt><dd>1000 W</dd></div>
+              <div><dt>Autonomia</dt><dd>até 60 km</dd></div>
+              <div><dt>Bateria</dt><dd>48 V 15 Ah</dd></div>
+              <div><dt>Quadro</dt><dd>Dobrável</dd></div>
+            </dl>
+            <div class="modelo__acoes">
+              <a class="btn" href="https://wa.me/5548999918272?text=Ol%C3%A1!%20Vi%20a%20Ouxi%20V9%20no%20cat%C3%A1logo%20do%20site%20da%20Esta%C3%A7%C3%A3o%20da%20Bike%20e%20quero%20saber%20pre%C3%A7o%20e%20condi%C3%A7%C3%B5es." target="_blank" rel="noopener"><span class="btn__txt">Quero essa</span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
+              
+            </div>
+          </div>
+        </article>
+        <article class="modelo">
+          <figure class="modelo__img"><img src="assets/catalogo/v20-mini.webp" width="329" height="268" loading="lazy" decoding="async" alt="Bicicleta elétrica Inow V20 Mini preta com rodas fat aro 16"></figure>
+          <div class="modelo__corpo">
+            <div class="modelo__topo">
+              <h4>Inow V20 Mini</h4>
+              <p class="modelo__marca">Inow</p>
+            </div>
+            
+            <dl class="ficha">
+              <div><dt>Potência</dt><dd>750 W</dd></div>
+              <div><dt>Velocidade</dt><dd>32 km/h</dd></div>
+              <div><dt>Autonomia</dt><dd>até 55 km</dd></div>
+              <div><dt>Câmbio</dt><dd>Shimano 7 marchas</dd></div>
+              <div><dt>Freios</dt><dd>Hidráulico Zoom</dd></div>
+              <div><dt>Pneus</dt><dd>Fat 16 × 4 pol Kenda</dd></div>
+              <div><dt>Suspensão</dt><dd>Dianteira e central</dd></div>
+              <div><dt>Suporta</dt><dd>150 kg</dd></div>
+              <div><dt>Display</dt><dd>LCD colorido</dd></div>
+              <div><dt>Segurança</dt><dd>Alarme embutido</dd></div>
+              <div><dt>Farol</dt><dd>LED</dd></div>
+            </dl>
+            <div class="modelo__acoes">
+              <a class="btn" href="https://wa.me/5548999918272?text=Ol%C3%A1!%20Vi%20a%20Inow%20V20%20Mini%20no%20cat%C3%A1logo%20do%20site%20da%20Esta%C3%A7%C3%A3o%20da%20Bike%20e%20quero%20saber%20pre%C3%A7o%20e%20condi%C3%A7%C3%B5es." target="_blank" rel="noopener"><span class="btn__txt">Quero essa</span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
+              
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </div>
+    <div class="familia" id="cat-trilha">
+      <div class="wrap">
+        <div class="familia__topo">
+          <h3>Trilha</h3>
+          <p>Cara e força de moto de trilha, com suspensão nas duas rodas.</p>
+        </div>
+        <div class="grade">
+        <article class="modelo">
+          <figure class="modelo__img"><img src="assets/bikes/r8.webp" width="1583" height="996" loading="lazy" decoding="async" alt="Bicicleta elétrica R8 preta no estilo moto de trilha, com detalhes laranja"></figure>
+          <div class="modelo__corpo">
+            <div class="modelo__topo">
+              <h4>R8</h4>
+              <p class="modelo__marca">isinwheel</p>
+            </div>
+            
+            <dl class="ficha">
+              <div><dt>Potência</dt><dd>2000 W</dd></div>
+              <div><dt>Autonomia</dt><dd>até 80 km</dd></div>
+              <div><dt>Bateria</dt><dd>48 V 30 Ah</dd></div>
+              <div><dt>Suspensão</dt><dd>Dianteira e traseira</dd></div>
+              <div><dt>Freios</dt><dd>A disco</dd></div>
+            </dl>
+            <div class="modelo__acoes">
+              <a class="btn" href="https://wa.me/5548999918272?text=Ol%C3%A1!%20Vi%20a%20R8%20no%20cat%C3%A1logo%20do%20site%20da%20Esta%C3%A7%C3%A3o%20da%20Bike%20e%20quero%20saber%20pre%C3%A7o%20e%20condi%C3%A7%C3%B5es." target="_blank" rel="noopener"><span class="btn__txt">Quero essa</span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
+              <button class="link" type="button" data-ver-na-vitrine="r8">Girar em 3D<svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+            </div>
+          </div>
+        </article>
+        <article class="modelo">
+          <figure class="modelo__img"><img src="assets/bikes/gt2000.webp" width="1600" height="1009" loading="lazy" decoding="async" alt="Bicicleta elétrica Ouxi GT2000 preta no estilo moto de trilha, com pneus de cravo"></figure>
+          <div class="modelo__corpo">
+            <div class="modelo__topo">
+              <h4>Ouxi GT2000</h4>
+              <p class="modelo__marca">Ouxi</p>
+            </div>
+            <p class="modelo__nota">Mesmas características da R8.</p>
+            <dl class="ficha">
+              <div><dt>Potência</dt><dd>2000 W</dd></div>
+              <div><dt>Autonomia</dt><dd>até 80 km</dd></div>
+              <div><dt>Bateria</dt><dd>48 V 30 Ah</dd></div>
+              <div><dt>Suspensão</dt><dd>Dianteira e traseira</dd></div>
+              <div><dt>Freios</dt><dd>A disco</dd></div>
+            </dl>
+            <div class="modelo__acoes">
+              <a class="btn" href="https://wa.me/5548999918272?text=Ol%C3%A1!%20Vi%20a%20Ouxi%20GT2000%20no%20cat%C3%A1logo%20do%20site%20da%20Esta%C3%A7%C3%A3o%20da%20Bike%20e%20quero%20saber%20pre%C3%A7o%20e%20condi%C3%A7%C3%B5es." target="_blank" rel="noopener"><span class="btn__txt">Quero essa</span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
+              
+            </div>
+          </div>
+        </article>
+        <article class="modelo">
+          <figure class="modelo__img"><img src="assets/catalogo/d50-cross.webp" width="581" height="466" loading="lazy" decoding="async" alt="Bicicleta elétrica Inow D50 Cross preta no estilo moto de trilha, com pneus de cravo"></figure>
+          <div class="modelo__corpo">
+            <div class="modelo__topo">
+              <h4>Inow D50 Cross</h4>
+              <p class="modelo__marca">Inow</p>
+            </div>
+            
+            <dl class="ficha">
+              <div><dt>Potência</dt><dd>1000 W</dd></div>
+              <div><dt>Autonomia</dt><dd>até 70 km</dd></div>
+              <div><dt>Bateria</dt><dd>48 V 15 Ah</dd></div>
+            </dl>
+            <div class="modelo__acoes">
+              <a class="btn" href="https://wa.me/5548999918272?text=Ol%C3%A1!%20Vi%20a%20Inow%20D50%20Cross%20no%20cat%C3%A1logo%20do%20site%20da%20Esta%C3%A7%C3%A3o%20da%20Bike%20e%20quero%20saber%20pre%C3%A7o%20e%20condi%C3%A7%C3%B5es." target="_blank" rel="noopener"><span class="btn__txt">Quero essa</span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
+              
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </div>
+    <div class="familia" id="cat-hunter">
+      <div class="wrap">
+        <div class="familia__topo">
+          <h3>Hunter</h3>
+          <p>A dupla Hunter da Cycrown, de 1000 W.</p>
+        </div>
+        <div class="grade">
+        <article class="modelo">
+          <figure class="modelo__img"><img src="assets/catalogo/hunter-pro.webp" width="543" height="481" loading="lazy" decoding="async" alt="Bicicleta elétrica Cycrown Hunter Pro preta com duas baterias e banco longo"></figure>
+          <div class="modelo__corpo">
+            <div class="modelo__topo">
+              <h4>Hunter Pro</h4>
+              <p class="modelo__marca">Cycrown</p>
+            </div>
+            
+            <dl class="ficha">
+              <div><dt>Potência</dt><dd>1000 W</dd></div>
+              <div><dt>Bateria</dt><dd>48 V 15 Ah</dd></div>
+            </dl>
+            <div class="modelo__acoes">
+              <a class="btn" href="https://wa.me/5548999918272?text=Ol%C3%A1!%20Vi%20a%20Hunter%20Pro%20no%20cat%C3%A1logo%20do%20site%20da%20Esta%C3%A7%C3%A3o%20da%20Bike%20e%20quero%20saber%20pre%C3%A7o%20e%20condi%C3%A7%C3%B5es." target="_blank" rel="noopener"><span class="btn__txt">Quero essa</span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
+              
+            </div>
+          </div>
+        </article>
+        <article class="modelo">
+          <figure class="modelo__img"><img src="assets/catalogo/hunter-s.webp" width="421" height="335" loading="lazy" decoding="async" alt="Bicicleta elétrica Cycrown Hunter S preta com banco longo e pneus fat"></figure>
+          <div class="modelo__corpo">
+            <div class="modelo__topo">
+              <h4>Hunter S</h4>
+              <p class="modelo__marca">Cycrown</p>
+            </div>
+            
+            <dl class="ficha">
+              <div><dt>Potência</dt><dd>1000 W</dd></div>
+              <div><dt>Autonomia</dt><dd>até 60 km</dd></div>
+            </dl>
+            <div class="modelo__acoes">
+              <a class="btn" href="https://wa.me/5548999918272?text=Ol%C3%A1!%20Vi%20a%20Hunter%20S%20no%20cat%C3%A1logo%20do%20site%20da%20Esta%C3%A7%C3%A3o%20da%20Bike%20e%20quero%20saber%20pre%C3%A7o%20e%20condi%C3%A7%C3%B5es." target="_blank" rel="noopener"><span class="btn__txt">Quero essa</span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
+              
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </div>
+    <div class="wrap cat-fim">
+      <h3><span class="w9">Ficou em dúvida</span> <span class="w3">entre duas?</span></h3>
+      <div>
+        <p>Passa na loja e faz um test ride, ou chama o Renato e a Fabi no WhatsApp que eles te ajudam a escolher pela sua rotina.</p>
+        <a class="btn" href="https://wa.me/5548999918272?text=Oi%2C%20Renato%20e%20Fabi!%20Vi%20o%20cat%C3%A1logo%20no%20site%20e%20quero%20ajuda%20para%20escolher%20o%20modelo%20certo%20para%20mim." target="_blank" rel="noopener"><span class="btn__txt">Me ajuda a escolher</span><span class="btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa-l"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- CATALOGO:fim -->
 
 </main>
 
@@ -806,7 +1092,7 @@ html:not(.hero-live) .dif{margin-top:14vh}
       </div>
       <div>
         <h2>Endereço</h2>
-        <address>Estação da Bike<br>Rod. Dr. Antônio Luiz M. Gonzaga, 861<br>Rio Tavares, Florianópolis/SC<br>CEP 88048-382</address>
+        <address>Estação da Bike<br>Rod. Dr. Antônio Luiz Moura Gonzaga, 3043<br>Rio Tavares, Florianópolis/SC<br>CEP 88048-301</address>
       </div>
       <div>
         <h2>Horário</h2>
@@ -835,6 +1121,7 @@ html:not(.hero-live) .dif{margin-top:14vh}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.24/dist/lenis.min.js"></script>
 <script src="assets/movimento.js"></script>
+<script src="assets/catalogo.js" defer></script>
 <script>
 (function(){
   'use strict';

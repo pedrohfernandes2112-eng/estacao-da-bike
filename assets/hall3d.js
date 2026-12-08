@@ -6,7 +6,11 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const RAD = Math.PI / 180, INCL = 12 * RAD, PH0 = 4 * RAD, AUTO = .15, ESPERA = 4000;
-const VISTAS = { lateral: 0, tres: 40 * RAD, frente: 90 * RAD };
+// "Lateral" volta para o lado da foto (é o lado com a textura certa: o outro lado vem espelhado do gerador 3D)
+const VISTAS = {
+  dir: { lateral: 0, tres: 40 * RAD, frente: 90 * RAD },
+  esq: { lateral: Math.PI, tres: 140 * RAD, frente: 90 * RAD },
+};
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const suave = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
 
@@ -48,7 +52,7 @@ export function criar({ box, alvo, aoMexer }) {
   /* estado da câmera em órbita: th gira em volta da bike, ph inclina, zoom alterna dois enquadramentos */
   const est = { th: 0, ph: PH0, zoom: 0 };
   const base = { dist: 3, alvoY: .4 };
-  let modelo = null, alturaM = .7, tweens = [], vel = 0, arrastando = false, ultimaMexida = -1e9;
+  let modelo = null, alturaM = .7, tweens = [], vel = 0, arrastando = false, ultimaMexida = -1e9, lado = 'dir';
   let visivel = true, raf = 0, ultimo = 0;
 
   function enquadrar() {
@@ -166,7 +170,11 @@ export function criar({ box, alvo, aoMexer }) {
     giro.rotation.y = (tam.z > tam.x ? Math.PI / 2 : 0) + (bike.giro || 0) * RAD;
     obj.traverse(o => {
       if (!o.isMesh) return;
-      [].concat(o.material).forEach(m => { m.envMapIntensity = 1; if (m.map) m.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); });
+      [].concat(o.material).forEach(m => {
+        m.envMapIntensity = 1;
+        if (m.map) m.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        if (bike.tom && m.color) m.color.multiplyScalar(bike.tom); // escurece texturas que o gerador deixou claras demais
+      });
     });
 
     if (modelo) { scene.remove(modelo); descartar(modelo); }
@@ -178,7 +186,8 @@ export function criar({ box, alvo, aoMexer }) {
 
     // começa do mesmo lado do recorte, para o recorte trocar pelo 3D sem pulo
     tweens = []; vel = 0;
-    est.th = bike.frente === 'esq' ? Math.PI : 0; est.ph = PH0; est.zoom = 0;
+    lado = bike.frente === 'esq' ? 'esq' : 'dir';
+    est.th = VISTAS[lado].lateral; est.ph = PH0; est.zoom = 0;
     ultimaMexida = performance.now() - ESPERA + 1600;
     enquadrar(); posicionarCamera();
     renderer.compile(scene, camera);
@@ -187,7 +196,7 @@ export function criar({ box, alvo, aoMexer }) {
   }
 
   function vista(nome) {
-    const alvoTh = VISTAS[nome] || 0, volta = Math.PI * 2;
+    const alvoTh = VISTAS[lado][nome] || 0, volta = Math.PI * 2;
     ultimaMexida = performance.now() + 900;
     vel = 0;
     animar('th', alvoTh + volta * Math.round((est.th - alvoTh) / volta), 900);

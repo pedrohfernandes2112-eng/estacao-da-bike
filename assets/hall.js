@@ -30,7 +30,7 @@ motos.forEach(m => {
   const b = bySlug[m.dataset.slug]; if (!b) return;
   $('.moto__nome', m).textContent = b.nome;
   $('.moto__marca', m).textContent = b.marca || '';
-  m.setAttribute('aria-label', `Ver a ${b.nome} em 3D`);
+  m.setAttribute('aria-label', b.modelo3d === false ? `Ver a ${b.nome}` : `Ver a ${b.nome} em 3D`);
   m.setAttribute('aria-pressed', 'false');
 });
 
@@ -159,11 +159,14 @@ function baixar(slug) {
   cache.set(slug, p);
   return p;
 }
-const preCarregar = slug => { if (usa3D) { carregarMotor().catch(() => {}); baixar(slug).catch(() => {}); } };
+const tem3D = slug => usa3D && bySlug[slug] && bySlug[slug].modelo3d !== false;
+const preCarregar = slug => { if (tem3D(slug)) { carregarMotor().catch(() => {}); baixar(slug).catch(() => {}); } };
 
 let pedido = 0;
 async function mostrar3D(b) {
-  if (!usa3D) return;
+  // bike sem GLB: o palco fica com o recorte grande, sem os botões de vista
+  palco.classList.toggle('is-static', !tem3D(b.slug));
+  if (!tem3D(b.slug)) { ++pedido; cena.classList.remove('is-3d', 'is-loading'); return; }
   const id = ++pedido;
   cena.classList.remove('is-3d');
   cena.classList.add('is-loading');
