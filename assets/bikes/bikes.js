@@ -16,18 +16,19 @@
   - modelo3d: false quando a bike ainda não tem GLB; o palco mostra o recorte grande com as mesmas bolhas.
   - espelhar: true só se o recorte não tiver texto visível (logo, adesivo, marca no pneu).
   - tom: opcional, de 0 a 1, escurece a cor do modelo 3D quando a textura gerada vem clara demais.
+  - alinhar: true quando o 3D veio de uma foto em 3/4 e ficou girado na diagonal; endireita pelo eixo principal.
 
   FONTE: conversa com a Fabiana no WhatsApp (04/12/2026), "essas 5 pode ficar ali na frente".
-  O catálogo completo, com os outros modelos, fica em catalogo.html.
+  O catálogo completo, com os outros modelos, é a seção "Catálogo" do index (abre pelo menu e pelo Hall).
 */
 export const BIKES = [
   {
-    // O 3D desta bike é o mesmo da antiga "Ouxi V8 Pro" de banco marrom: é a V8 Ultra da foto da Fabiana.
+    // 3D do Tripo a partir da foto oficial da OUXI Brasil (V8 Ultra marrom, vista 3/4 traseira), conferida pela Fabiana em 09/12.
     slug: 'v8-ultra',
     nome: 'Ouxi V8 Ultra',
     marca: 'Ouxi',
     frase: 'Lançamento 2026: banco de couro, alarme com chave NFC e Bluetooth com caixa de som.',
-    frente: 'esq', giro: 180, espelhar: false,
+    frente: 'dir', giro: 180, espelhar: false, alinhar: true, tom: .5,
     specs: {
       potencia: '1000 W',
       bateria: { valor: '749', unidade: 'Wh', nota: 'Lítio 48 V 15,6 Ah' },

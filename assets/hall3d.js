@@ -145,6 +145,23 @@ export function criar({ box, alvo, aoMexer }) {
     new ResizeObserver(() => { enquadrar(); if (modelo) { posicionarCamera(); renderer.render(scene, camera); } }).observe(box);
   }
 
+  // ângulo (em torno do eixo Y) que leva o maior eixo da bike, visto de cima, para o eixo X
+  function eixoPrincipal(obj) {
+    obj.updateMatrixWorld(true);
+    const v = new THREE.Vector3();
+    let n = 0, mx = 0, mz = 0, sxx = 0, szz = 0, sxz = 0;
+    obj.traverse(o => {
+      if (!o.isMesh) return;
+      const p = o.geometry.attributes.position, passo = Math.max(1, Math.floor(p.count / 20000));
+      for (let i = 0; i < p.count; i += passo) {
+        v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld);
+        n++; const dx = v.x - mx, dz = v.z - mz; mx += dx / n; mz += dz / n;
+        sxx += dx * (v.x - mx); szz += dz * (v.z - mz); sxz += dx * (v.z - mz);
+      }
+    });
+    return 0.5 * Math.atan2(2 * sxz, sxx - szz);
+  }
+
   function descartar(obj) {
     obj.traverse(o => {
       if (!o.isMesh) return;
@@ -160,6 +177,9 @@ export function criar({ box, alvo, aoMexer }) {
     const gltf = await loader.parseAsync(buf.slice(0), '');
     const obj = gltf.scene;
     if (!vale()) { descartar(obj); return; }
+
+    // modelo gerado de uma foto em 3/4 vem girado na diagonal: endireita pelo eixo principal dos vértices (só com alinhar: true)
+    if (bike.alinhar) obj.rotation.y = eixoPrincipal(obj);
 
     // normaliza: centro no eixo, comprimento 1, rodas em y = 0, frente para a direita na vista lateral
     const bb = new THREE.Box3().setFromObject(obj), tam = bb.getSize(new THREE.Vector3()), c = bb.getCenter(new THREE.Vector3());
